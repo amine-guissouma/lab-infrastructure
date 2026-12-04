@@ -1,0 +1,19 @@
+# Secrets
+.env
+.env.*
+!.env.example
+vault-password*
+*.vault
+
+# Fichiers temporaires
+*.retry
+*.log
+
+# Python
+__pycache__/
+*.pyc
+
+# Clés privées SSH
+id_rsa
+id_ed25519
+github_actions_deploy
