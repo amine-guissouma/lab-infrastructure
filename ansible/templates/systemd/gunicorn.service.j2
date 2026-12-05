@@ -1,0 +1,22 @@
+[Unit]
+Description=Gunicorn Django Socle
+After=network.target
+
+[Service]
+User=deployer
+Group=www-data
+
+WorkingDirectory=/var/www/labs/lab-back-django/socle
+
+EnvironmentFile=/var/www/labs/lab-back-django/socle/.env
+
+ExecStart=/var/www/labs/lab-back-django/socle/venv/bin/gunicorn \
+    --workers 3 \
+    --bind 127.0.0.1:8001 \
+    project.wsgi:application
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
