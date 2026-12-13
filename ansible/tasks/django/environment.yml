@@ -1,0 +1,29 @@
+---
+# --------------------------------------------------
+# . Génération du fichier d'environnement Django
+# --------------------------------------------------
+- name: Générer le fichier environnement Django
+  ansible.builtin.template:
+
+    # Template qui contient les variables d'environnement Django.
+    src: ../templates/django/django.env.j2
+
+    # Emplacement du fichier généré.
+    # Exemple : /etc/lab-back-django/django.env
+    dest: "{{ env_file }}"
+
+    # Le fichier appartient à l'utilisateur et au groupe
+    # utilisés pour exécuter Django/Gunicorn.
+    owner: "{{ app_user }}"
+    group: "{{ app_group }}"
+
+    # Permissions 0600 :
+    # seul le propriétaire peut lire et modifier le fichier.
+    # Important car il peut contenir des mots de passe
+    # et la clé secrète Django.
+    mode: "0600"
+
+    # Si le fichier d'environnement change,
+    # Gunicorn doit être redémarré pour relire ses variables.
+  notify:
+    - Redémarrer Gunicorn

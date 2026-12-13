@@ -1,0 +1,26 @@
+---
+# --------------------------------------------------
+#  Génération du service systemd Gunicorn
+# --------------------------------------------------
+- name: Générer le service Gunicorn
+  ansible.builtin.template:
+
+        # Template Jinja2 décrivant le service systemd.
+    src: ../templates/systemd/gunicorn.service.j2
+
+        # Chaque application Django possède son propre service.
+        # Exemple : gunicorn-lab-back-django.service
+    dest: "/etc/systemd/system/gunicorn-{{ app_name }}_{{ app_experience }}.service"
+
+        # Les fichiers de service systemd appartiennent à root.
+    owner: root
+    group: root
+
+        # Permissions de lecture pour tous, écriture pour root.
+    mode: "0644"
+
+      # Si le service systemd est créé ou modifié,
+      # Ansible déclenche les handlers correspondants.
+  notify:
+    - Recharger systemd
+    - Redémarrer Gunicorn

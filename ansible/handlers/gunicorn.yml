@@ -1,0 +1,16 @@
+---
+# --------------------------------------------------
+#  Redémarrage et activation de Gunicorn
+# --------------------------------------------------
+- name: Redémarrer Gunicorn
+  ansible.builtin.service:
+
+        # Nom du service correspondant à l'application.
+        # Exemple : gunicorn-lab-back-django
+    name: "gunicorn-{{ app_name }}_{{ app_experience }}"
+
+        # Redémarre le processus Gunicorn.
+    state: restarted
+
+        # Active le service au démarrage de la VM.
+    enabled: true

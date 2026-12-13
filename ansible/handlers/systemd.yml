@@ -1,0 +1,11 @@
+---
+# --------------------------------------------------
+# Actualisation de la configuration systemd
+# --------------------------------------------------
+- name: Recharger systemd
+  ansible.builtin.systemd:
+
+        # Demande à systemd de relire les fichiers .service.
+        # Nécessaire lorsqu'un fichier de service est créé
+        # ou modifié.
+    daemon_reload: true

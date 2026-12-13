@@ -1,0 +1,54 @@
+---
+
+# --------------------------------------------------
+# 1. Création du dossier des configurations Django
+# --------------------------------------------------
+- name: Créer le dossier Django Nginx
+  ansible.builtin.file:
+        # Emplacement où seront stockées les configurations Nginx Django.
+    path: /etc/nginx/apps/django
+
+        # directory : crée le dossier s'il n'existe pas.
+        # S'il existe déjà, Ansible ne le recrée pas.
+    state: directory
+
+        # Le dossier appartient à root.
+    owner: root
+    group: root
+
+        # Permissions :
+        # propriétaire : lecture, écriture, exécution
+        # groupe       : lecture, exécution
+        # autres       : lecture, exécution
+    mode: "0755"
+
+
+# --------------------------------------------------
+# 2. Génération de la configuration Nginx Django
+# --------------------------------------------------
+- name: Générer la configuration Nginx Django
+  ansible.builtin.template:
+
+        # Template Jinja2 utilisé comme modèle.
+        # Ansible remplace les variables par les valeurs
+        # fournies dans le fichier de paramètres YAML.
+    src: ../templates/nginx/conf/django-app.conf.j2
+
+        # Fichier généré sur le serveur.
+        # app_name est une variable fournie par l'application.
+        # Exemple : /etc/nginx/apps/django/lab-back-django.conf
+    dest: "/etc/nginx/apps/django/{{ app_name }}_{{ app_experience }}.conf"
+
+        # Le fichier de configuration appartient à root.
+    owner: root
+    group: root
+
+        # root peut lire et modifier le fichier.
+        # Les autres utilisateurs peuvent uniquement le lire.
+    mode: "0644"
+
+      # notify déclenche les handlers uniquement si le fichier
+      # a été créé ou si son contenu a été modifié.
+  notify:
+    - Vérifier Nginx
+    - Recharger Nginx

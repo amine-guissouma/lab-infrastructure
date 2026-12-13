@@ -1,0 +1,29 @@
+---
+# --------------------------------------------------
+#  Vérification de la configuration Nginx
+# --------------------------------------------------
+- name: Vérifier Nginx
+    # Exécute la commande nginx -t.
+  # Elle vérifie la syntaxe des fichiers de configuration.
+  ansible.builtin.command: nginx -t
+
+    # La commande nginx -t retourne normalement un code 0
+    # si la configuration est valide.
+    #
+    # changed_when: false indique à Ansible que cette
+  # vérification ne modifie pas le système.
+  changed_when: false
+
+
+# --------------------------------------------------
+# Rechargement de Nginx
+# --------------------------------------------------
+- name: Recharger Nginx
+  ansible.builtin.service:
+
+    # Nom du service Linux à gérer.
+    name: nginx
+
+      # Recharge la configuration sans arrêter complètement
+    # le serveur Nginx.
+    state: reloaded

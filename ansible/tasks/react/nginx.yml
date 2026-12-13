@@ -1,0 +1,19 @@
+---
+- name: Créer le dossier React
+  ansible.builtin.file:
+    path: /etc/nginx/apps/react
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Générer la configuration Nginx React
+  ansible.builtin.template:
+    src: ../templates/nginx/conf/react-app.conf.j2
+    dest: "/etc/nginx/apps/react/{{ app_name }}_{{ app_experience }}.conf"
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - Vérifier Nginx
+    - Recharger Nginx
