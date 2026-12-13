@@ -1,0 +1,67 @@
+---
+- name: Configuration Nginx Django
+  hosts: deploy
+  become: true
+
+  tasks:
+
+    - name: Créer le dossier Django Nginx
+      ansible.builtin.file:
+        path: /etc/nginx/apps/django
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Générer la configuration Nginx Django
+      ansible.builtin.template:
+        src: ../templates/nginx/conf/django-app.conf.j2
+        dest: "/etc/nginx/apps/django/{{ app_name }}.conf"
+        owner: root
+        group: root
+        mode: "0644"
+      notify:
+        - Vérifier Nginx
+        - Recharger Nginx
+
+    - name: Générer le fichier environnement Django
+      ansible.builtin.template:
+        src: ../templates/django/django.env.j2
+        dest: "{{ env_file }}"
+        owner: "{{ app_user }}"
+        group: "{{ app_group }}"
+        mode: "0600"
+      notify:
+        - Redémarrer Gunicorn
+
+    - name: Générer le service Gunicorn
+      ansible.builtin.template:
+        src: ../templates/systemd/gunicorn.service.j2
+        dest: "/etc/systemd/system/gunicorn-{{ app_name }}.service"
+        owner: root
+        group: root
+        mode: "0644"
+      notify:
+        - Recharger systemd
+        - Redémarrer Gunicorn
+
+  handlers:
+
+    - name: Vérifier Nginx
+      ansible.builtin.command: nginx -t
+      changed_when: false
+
+    - name: Recharger Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
+
+    - name: Recharger systemd
+      ansible.builtin.systemd:
+        daemon_reload: true
+
+    - name: Redémarrer Gunicorn
+      ansible.builtin.service:
+        name: "gunicorn-{{ app_name }}"
+        state: restarted
+        enabled: true

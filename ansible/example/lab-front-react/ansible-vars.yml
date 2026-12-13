@@ -1,0 +1,5 @@
+app_name: lab-front-react
+
+url_prefix: /experiences/
+
+document_root: /var/www/labs/lab-front-react/experiences

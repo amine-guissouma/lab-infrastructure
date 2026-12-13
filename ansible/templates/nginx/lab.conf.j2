@@ -1,0 +1,11 @@
+server {
+    listen {{ nginx_port | default(80) }} default_server;
+
+    server_name {{ nginx_server_name | default('_') }};
+
+    # Applications React
+    include /etc/nginx/apps/react/*.conf;
+
+    # Applications Django
+    include /etc/nginx/apps/django/*.conf;
+}

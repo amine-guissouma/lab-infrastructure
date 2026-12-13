@@ -1,0 +1,9 @@
+# Application React : {{ app_name }}
+
+location ^~ {{ url_prefix }} {
+    alias {{ document_root }}/;
+
+    index index.html;
+
+    try_files $uri $uri/ {{ url_prefix }}index.html;
+}

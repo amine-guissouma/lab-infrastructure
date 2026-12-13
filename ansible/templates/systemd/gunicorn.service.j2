@@ -1,19 +1,19 @@
 [Unit]
-Description=Gunicorn Django Socle
+Description=Gunicorn service for {{ app_name }} - {{ app_experience }}
 After=network.target
 
 [Service]
-User=deployer
-Group=www-data
+User={{ app_user }}
+Group={{ app_group }}
 
-WorkingDirectory=/var/www/labs/lab-back-django/socle
+WorkingDirectory={{ project_root }}
 
-EnvironmentFile=/var/www/labs/lab-back-django/socle/.env
+EnvironmentFile={{ env_file }}
 
-ExecStart=/var/www/labs/lab-back-django/socle/venv/bin/gunicorn \
-    --workers 3 \
-    --bind 127.0.0.1:8001 \
-    project.wsgi:application
+ExecStart={{ virtualenv_path }}/bin/gunicorn \
+    --workers {{ gunicorn_workers | default(3) }} \
+    --bind {{ backend_host }}:{{ backend_port }} \
+    {{ django_wsgi_module }}:application
 
 Restart=always
 RestartSec=5

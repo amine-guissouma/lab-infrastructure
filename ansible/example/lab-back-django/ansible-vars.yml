@@ -1,0 +1,55 @@
+# -----------------------------------------------------
+# gunicorn.service
+# -----------------------------------------------------
+
+
+# gunicorn.service | nginx.conf
+app_name: lab-back-django
+# gunicorn.service | nginx.conf
+app_experience: socle
+# gunicorn.service | nginx.conf
+backend_host: 127.0.0.1
+# gunicorn.service | nginx.conf
+
+backend_port: 8001
+# nginx.conf
+url_prefix: /api/
+
+# gunicorn.service
+app_user: deployer
+# gunicorn.service
+app_group: www-data
+
+# gunicorn.service
+project_root: "/var/www/labs/{{ app_name }}/{{ app_experience }}"
+
+# gunicorn.service
+virtualenv_path: "/var/www/labs/{{ app_name }}/{{ app_experience }}/venv"
+
+# gunicorn.service
+env_file: "/var/www/labs/{{ app_name }}/{{ app_experience }}/.env"
+
+# gunicorn.service
+django_wsgi_module: config.wsgi
+
+# gunicorn.service
+gunicorn_workers: 3
+
+
+
+# -----------------------------------------------------
+# .env
+# -----------------------------------------------------
+
+
+# django .env
+django_debug: "False"
+# django .env
+django_secret_key: "A_REMPLACER_PAR_UN_SECRET"
+# django .env
+django_allowed_hosts:
+  - exemple.fr
+  - localhost
+
+# django .env
+django_database_url: "A_CONFIGURER"

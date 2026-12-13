@@ -1,0 +1,7 @@
+# Application  Backend Django : {{ app_name }} - {{ app_experience }}
+
+location {{ url_prefix }} {
+    proxy_pass http://{{ backend_host }}:{{ backend_port }}/;
+
+    include /etc/nginx/snippets/proxy-headers.conf;
+}
