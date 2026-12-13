@@ -16,7 +16,7 @@
     - name: Générer  la configuration  Nginx React
       ansible.builtin.template:
         src: ../templates/nginx/conf/react-app.conf.j2
-        dest: "/etc/nginx/apps/react/{{ app_name }}.conf"
+        dest: "/etc/nginx/apps/react/{{ app_name }}_{{ app_experience }}.conf"
         owner: root
         group: root
         mode: "0644"

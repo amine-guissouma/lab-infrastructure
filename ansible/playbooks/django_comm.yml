@@ -50,7 +50,7 @@
         # Fichier généré sur le serveur.
         # app_name est une variable fournie par l'application.
         # Exemple : /etc/nginx/apps/django/lab-back-django.conf
-        dest: "/etc/nginx/apps/django/{{ app_name }}.conf"
+        dest: "/etc/nginx/apps/django/{{ app_name }}_{{ app_experience}}.conf"
 
         # Le fichier de configuration appartient à root.
         owner: root
@@ -108,7 +108,7 @@
 
         # Chaque application Django possède son propre service.
         # Exemple : gunicorn-lab-back-django.service
-        dest: "/etc/systemd/system/gunicorn-{{ app_name }}.service"
+        dest: "/etc/systemd/system/gunicorn-{{ app_name }}_{{ app_experience }}.service"
 
         # Les fichiers de service systemd appartiennent à root.
         owner: root
@@ -189,7 +189,7 @@
 
         # Nom du service correspondant à l'application.
         # Exemple : gunicorn-lab-back-django
-        name: "gunicorn-{{ app_name }}"
+        name: "gunicorn-{{ app_name }}_{{ app_experience }}"
 
         # Redémarre le processus Gunicorn.
         state: restarted

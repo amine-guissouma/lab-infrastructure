@@ -2,18 +2,16 @@
 # gunicorn.service
 # -----------------------------------------------------
 
-
+# nginx.conf
+url_prefix: /exemple/
 # gunicorn.service | nginx.conf
-app_name: lab-back-django
+app_name: exemple_lab-back-django
 # gunicorn.service | nginx.conf
-app_experience: socle
+app_experience: experience_exemple
 # gunicorn.service | nginx.conf
 backend_host: 127.0.0.1
 # gunicorn.service | nginx.conf
-
-backend_port: 8001
-# nginx.conf
-url_prefix: /api/
+backend_port: 8010
 
 # gunicorn.service
 app_user: deployer

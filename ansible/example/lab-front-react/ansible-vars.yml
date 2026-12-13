@@ -1,5 +1,7 @@
-app_name: lab-front-react
+app_name: exemple_lab-front-react
 
-url_prefix: /experiences/
+app_experience: experience_exemple
 
-document_root: /var/www/labs/lab-front-react/experiences
+url_prefix: /experiences_exemple/
+
+document_root: /var/www/labs/lab-front-react/experiences_exemple
