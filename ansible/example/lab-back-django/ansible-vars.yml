@@ -42,8 +42,7 @@ gunicorn_workers: 3
 
 # django .env
 django_debug: "False"
-# django .env
-django_secret_key: "A_REMPLACER_PAR_UN_SECRET"
+
 # django .env
 django_allowed_hosts:
   - exemple.fr

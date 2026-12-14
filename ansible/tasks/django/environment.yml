@@ -1,8 +1,34 @@
 ---
+
 # --------------------------------------------------
 # . Génération du fichier d'environnement Django
 # --------------------------------------------------
-- name: Générer le fichier environnement Django
+# Le .env n'est créé que s'il n'existe pas.
+# Un .env existant n'est jamais modifié (SECRET_KEY conservée).
+- name: Vérifier si le fichier .env existe
+  ansible.builtin.stat:
+    path: "{{ env_file }}"
+  register: env_stat
+
+# --------------------------------------------------
+# . Génération du fichier d'environnement Django
+# --------------------------------------------------
+
+- name: Préparer la SECRET_KEY Django
+  ansible.builtin.set_fact:
+    django_secret_key: >-
+      {{ ''
+         if env_stat.stat.exists
+         else lookup('ansible.builtin.password',
+                     '/dev/null length=64 chars=ascii_letters,digits') }}
+  no_log: true
+
+# --------------------------------------------------
+# . Génération du fichier d'environnement Django
+# --------------------------------------------------
+
+
+- name: Générer le fichier environnement Django (création uniquement)
   ansible.builtin.template:
 
     # Template qui contient les variables d'environnement Django.
@@ -22,8 +48,11 @@
     # Important car il peut contenir des mots de passe
     # et la clé secrète Django.
     mode: "0600"
+    force: false
+  no_log: true
+  diff: false
 
-    # Si le fichier d'environnement change,
-    # Gunicorn doit être redémarré pour relire ses variables.
+  # Si le fichier d'environnement change,
+  # Gunicorn doit être redémarré pour relire ses variables.
   notify:
     - Redémarrer Gunicorn
