@@ -1,0 +1,18 @@
+
+---
+- name: Lister les applications React
+  hosts: deploy
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Exécuter le script de consultation React
+      ansible.builtin.shell: /bin/bash /dev/stdin
+      args:
+        stdin: "{{ lookup('file', '../scripts/processes/list/react.sh') }}"
+      register: react_inventory
+      changed_when: false
+
+    - name: Afficher les applications React
+      ansible.builtin.debug:
+        msg: "{{ react_inventory.stdout }}"
