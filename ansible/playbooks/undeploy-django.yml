@@ -1,0 +1,12 @@
+---
+- name: Désinstallation Django
+  hosts: deploy
+  become: true
+
+  tasks:
+    - name: Désinstaller Django
+      ansible.builtin.import_tasks: ../tasks/django/uninstall.yml
+
+  handlers:
+    - ansible.builtin.import_tasks: ../handlers/nginx.yml
+    - ansible.builtin.import_tasks: ../handlers/systemd.yml

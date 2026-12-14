@@ -1,0 +1,11 @@
+---
+- name: Désinstallation React
+  hosts: deploy
+  become: true
+
+  tasks:
+    - name: Désinstaller React
+      ansible.builtin.import_tasks: ../tasks/react/uninstall.yml
+
+  handlers:
+    - ansible.builtin.import_tasks: ../handlers/nginx.yml

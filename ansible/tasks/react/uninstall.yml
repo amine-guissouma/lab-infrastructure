@@ -1,0 +1,30 @@
+---
+- name: Vérifier les variables de désinstallation React
+  ansible.builtin.assert:
+    that:
+      - app_name is defined
+      - app_experience is defined
+      - app_name is match('^[a-zA-Z0-9_-]+$')
+      - app_experience is match('^[a-zA-Z0-9_-]+$')
+    fail_msg: "app_name ou app_experience est absent ou invalide."
+
+- name: Définir le chemin du projet React
+  ansible.builtin.set_fact:
+    react_project_dir: "/var/www/labs/{{ app_name }}/{{ app_experience }}"
+
+- name: Supprimer la configuration Nginx React
+  ansible.builtin.file:
+    path: "/etc/nginx/apps/react/{{ app_name }}_{{ app_experience }}.conf"
+    state: absent
+  notify:
+    - Vérifier Nginx
+    - Recharger Nginx
+
+- name: Supprimer le projet React
+  ansible.builtin.file:
+    path: "{{ react_project_dir }}"
+    state: absent
+
+- name: Afficher le résultat
+  ansible.builtin.debug:
+    msg: "Désinstallation React terminée pour {{ app_name }}/{{ app_experience }}."
