@@ -1,8 +1,5 @@
 # Lab Infrastructure – Automatisation des déploiements
 
-# lab-infrastructure
-# lab-infrastructure
-
 [![Version 0.1.0 WIP](https://img.shields.io/badge/version-0.1.0%20WIP-orange.svg)](https://github.com/amine-guissouma/lab-infrastructure)
 ![Bash](https://img.shields.io/badge/Bash-Scripting-4EAA25.svg)
 ![Ansible](https://img.shields.io/badge/Ansible-Automatisation-EE0000.svg)

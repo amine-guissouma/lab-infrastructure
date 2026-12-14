@@ -6,7 +6,7 @@
   tasks:
 
     - name: Configurer Nginx Django
-      ansible.builtin.import_tasks: ../tasks/nginx/nginx.yml
+      ansible.builtin.import_tasks: ../tasks/django/nginx.yml
 
     - name: Configurer l'environnement Django
       ansible.builtin.import_tasks: ../tasks/django/environment.yml
