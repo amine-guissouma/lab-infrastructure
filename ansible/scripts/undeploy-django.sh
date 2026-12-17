@@ -6,7 +6,7 @@ set -euo pipefail
 SCRIPT_PATH="$(readlink -f "${BASH_SOURCE[0]}")"
 PROJECT_ROOT="$(cd "$(dirname "$SCRIPT_PATH")/.." && pwd)"
 
-PLAYBOOK="$PROJECT_ROOT/ansible/playbooks/undeploy-django.yml"
+PLAYBOOK="$PROJECT_ROOT/playbooks/undeploy-django.yml"
 INVENTORY="$PROJECT_ROOT/inventory/hosts.yml"
 
 if [[ $# -ne 1 ]]; then
