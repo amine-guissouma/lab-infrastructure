@@ -1,3 +1,5 @@
+{% include 'common/header.j2' %}
+
 [Unit]
 Description=Gunicorn service for {{ app_name }} - {{ app_experience }}
 After=network.target
@@ -8,9 +10,9 @@ Group={{ app_group }}
 
 WorkingDirectory={{ project_root }}
 
-EnvironmentFile={{ env_file }}
+EnvironmentFile={{ project_root }}/.env
 
-ExecStart={{ virtualenv_path }}/bin/gunicorn \
+ExecStart={{ project_root }}/venv/bin/gunicorn \
     --workers {{ gunicorn_workers | default(3) }} \
     --bind {{ backend_host }}:{{ backend_port }} \
     {{ django_wsgi_module }}:application

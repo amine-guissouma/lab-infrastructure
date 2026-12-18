@@ -1,3 +1,7 @@
+{% include 'common/header.j2' %}
+
+# Configuration centraliser des labs
+
 server {
     listen {{ nginx_port | default(80) }} default_server;
 

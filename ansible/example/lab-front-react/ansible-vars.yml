@@ -1,7 +1,17 @@
-app_name: exemple_lab-front-react
 
+
+# -----------------------------------------------------
+# general
+# -----------------------------------------------------
+project_prefix: "/var/www/labs"
+app_type: react
+app_name: exemple_lab-front-react
 app_experience: experience_exemple
 
-url_prefix: /experiences_exemple/
+# -----------------------------------------------------
+# nginx.conf
+# -----------------------------------------------------
+url_prefix: /exemple/
 
-document_root: /var/www/labs/lab-front-react/experiences_exemple
+# "/var/www/labs"/exemple_lab-front-react/experience_exemple
+project_root: "{{ project_prefix }}/{{ app_name }}/{{ app_experience }}"

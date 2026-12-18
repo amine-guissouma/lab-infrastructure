@@ -1,7 +1,9 @@
-# Application React : {{ app_name }}
+{% include 'common/header.j2' %}
+
+# Application Frontend React : {{ app_name }} - {{ app_experience }}
 
 location ^~ {{ url_prefix }} {
-    alias {{ document_root }}/;
+    alias {{ project_root }}/;
 
     index index.html;
 
