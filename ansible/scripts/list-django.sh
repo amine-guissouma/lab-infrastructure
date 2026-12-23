@@ -8,4 +8,4 @@ PROJECT_ROOT="$(cd "$(dirname "$SCRIPT_PATH")/.." && pwd)"
 
 ansible-playbook \
     -i "$PROJECT_ROOT/inventory/hosts.yml" \
-    "$PROJECT_ROOT/playbooks/list-django.yml"
+    "$PROJECT_ROOT/ansible/playbooks/list-django.yml"

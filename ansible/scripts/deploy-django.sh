@@ -15,6 +15,6 @@ source "$SCRIPT_DIR/common.sh"
 check_vars_file "$@"
 
 # Lancer le déploiement Django
-PLAYBOOK="$PROJECT_DIR/playbooks/django.yml"
+PLAYBOOK="$PROJECT_DIR/ansible/playbooks/django.yml"
 
 run_playbook "$PLAYBOOK"

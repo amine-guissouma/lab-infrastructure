@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Répertoire racine du projet
-PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 # Inventaire Ansible commun
 INVENTORY="$PROJECT_DIR/inventory/hosts.yml"

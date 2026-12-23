@@ -15,6 +15,6 @@ source "$SCRIPT_DIR/common.sh"
 check_vars_file "$@"
 
 # Lancer le déploiement React
-PLAYBOOK="$PROJECT_DIR/playbooks/react.yml"
+PLAYBOOK="$PROJECT_DIR/ansible/playbooks/react.yml"
 
 run_playbook "$PLAYBOOK"
